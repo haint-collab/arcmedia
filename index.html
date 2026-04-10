@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArchMedia - Luxury Black & White Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-black: #000000;
+            --primary-white: #ffffff;
+            --neutral-gray: #f4f4f4;
+            --accent-gray: #333333;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--primary-white);
+            color: var(--primary-black);
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .bg-black-solid { background-color: var(--primary-black); }
+        .text-black-solid { color: var(--primary-black); }
+        .border-black-solid { border-color: var(--primary-black); }
+
+        .btn-dark {
+            background-color: var(--primary-black);
+            color: white;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid var(--primary-black);
+        }
+
+        .btn-dark:hover {
+            background-color: transparent;
+            color: var(--primary-black);
+        }
+
+        .btn-light {
+            background-color: transparent;
+            color: var(--primary-black);
+            border: 1px solid var(--primary-black);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .btn-light:hover {
+            background-color: var(--primary-black);
+            color: white;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-black);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .service-card {
+            border: 1px solid #e5e5e5;
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            border-color: var(--primary-black);
+            background-color: var(--primary-black);
+            color: white;
+        }
+        .service-card:hover p {
+            color: #cccccc;
+        }
+
+        .project-overlay {
+            background: rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .project-container:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .testimonial-card {
+            border-left: 1px solid #e5e5e5;
+        }
+
+        /* Loại bỏ scrollbar ngang */
+        body { overflow-x: hidden; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0">
+                    <span class="text-2xl font-bold tracking-widest brand-font uppercase">Arch.M</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-12">
+                    <a href="#home" class="nav-link text-sm font-medium uppercase tracking-widest">Trang chủ</a>
+                    <a href="#services" class="nav-link text-sm font-medium uppercase tracking-widest">Dịch vụ</a>
+                    <a href="#projects" class="nav-link text-sm font-medium uppercase tracking-widest">Dự án</a>
+                    <a href="#testimonials" class="nav-link text-sm font-medium uppercase tracking-widest">Khách hàng</a>
+                    <a href="#contact" class="btn-dark px-8 py-2.5 text-xs font-bold uppercase tracking-widest rounded-none">Liên hệ</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-black p-2">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg h-screen flex items-center justify-center px-6 relative">
+        <div class="text-center z-10">
+            <h1 class="text-5xl md:text-8xl font-bold text-white mb-8 tracking-tight">
+                Design <span class="italic font-light">to</span> Convert.
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-12 max-w-2xl mx-auto font-light tracking-wide">
+                Agency quảng cáo Facebook chuyên sâu cho các kiến trúc sư và nhà thầu xây dựng cao cấp.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#services" class="btn-dark bg-white text-black border-white px-10 py-4 font-bold uppercase tracking-widest">Khám phá ngay</a>
+                <a href="#contact" class="btn-light border-white text-white px-10 py-4 font-bold uppercase tracking-widest">Hợp tác tư vấn</a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white/50 text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+            <div class="group">
+                <h4 class="text-4xl font-bold mb-2">500+</h4>
+                <p class="text-xs uppercase tracking-widest text-gray-500">Dự án quảng cáo</p>
+            </div>
+            <div>
+                <h4 class="text-4xl font-bold mb-2">85+</h4>
+                <p class="text-xs uppercase tracking-widest text-gray-500">Đối tác thiết kế</p>
+            </div>
+            <div>
+                <h4 class="text-4xl font-bold mb-2">12M+</h4>
+                <p class="text-xs uppercase tracking-widest text-gray-500">Reach trung bình</p>
+            </div>
+            <div>
+                <h4 class="text-4xl font-bold mb-2">09+</h4>
+                <p class="text-xs uppercase tracking-widest text-gray-500">Năm thị trường</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+                <div class="max-w-xl">
+                    <span class="text-xs font-bold uppercase tracking-[0.3em] text-gray-400 mb-4 block">Chúng tôi làm gì</span>
+                    <h2 class="text-4xl md:text-6xl font-bold leading-tight">Giải pháp tăng trưởng dành riêng cho Ngành Kiến trúc.</h2>
+                </div>
+                <p class="text-gray-500 max-w-sm font-light">
+                    Chúng tôi không chạy quảng cáo đại trà. Chúng tôi xây dựng chiến lược dựa trên thẩm mỹ và tệp khách hàng cao cấp.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-0">
+                <div class="service-card p-12 flex flex-col justify-between h-[450px]">
+                    <div>
+                        <span class="text-3xl font-light mb-8 block">01/</span>
+                        <h3 class="text-2xl font-bold mb-6">Facebook Ads for Architects</h3>
+                        <p class="text-gray-500 leading-relaxed">Tiếp cận trực tiếp các chủ nhân biệt thự, căn hộ cao cấp thông qua thuật toán nhắm mục tiêu chuyên sâu.</p>
+                    </div>
+                    <div class="text-right">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+
+                <div class="service-card p-12 bg-black text-white flex flex-col justify-between h-[450px]">
+                    <div>
+                        <span class="text-3xl font-light mb-8 block text-gray-600">02/</span>
+                        <h3 class="text-2xl font-bold mb-6 text-white">High-End Content Creation</h3>
+                        <p class="text-gray-400 leading-relaxed">Biến những bản vẽ CAD và phối cảnh 3D thành những nội dung quảng cáo có sức hút mãnh liệt.</p>
+                    </div>
+                    <div class="text-right">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+
+                <div class="service-card p-12 flex flex-col justify-between h-[450px]">
+                    <div>
+                        <span class="text-3xl font-light mb-8 block">03/</span>
+                        <h3 class="text-2xl font-bold mb-6 text-black">Sales Funnel Setup</h3>
+                        <p class="text-gray-500 leading-relaxed">Xây dựng quy trình chăm sóc khách hàng tự động từ lúc thấy quảng cáo đến khi ký hợp đồng thi công.</p>
+                    </div>
+                    <div class="text-right">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="py-32 bg-gray-50 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16 brand-font italic underline underline-offset-8">Selected Case Studies.</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="project-container relative h-[500px] overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1600607687940-4e524cb3509a?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Villa Project">
+                    <div class="project-overlay absolute inset-0 flex flex-col justify-end p-10 text-white">
+                        <h4 class="text-2xl font-bold mb-2">Villa Riverside</h4>
+                        <p class="text-gray-400 text-sm mb-4 italic">Biệt thự song lập cao cấp</p>
+                        <div class="pt-4 border-t border-white/20">
+                            <p class="text-xs uppercase tracking-widest text-white/60 mb-1">Kết quả</p>
+                            <p class="text-lg font-bold">45+ Leads / Tháng</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="project-container relative h-[500px] overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Interior Project">
+                    <div class="project-overlay absolute inset-0 flex flex-col justify-end p-10 text-white">
+                        <h4 class="text-2xl font-bold mb-2">Penthouse 360</h4>
+                        <p class="text-gray-400 text-sm mb-4 italic">Thiết kế nội thất Modern Luxury</p>
+                        <div class="pt-4 border-t border-white/20">
+                            <p class="text-xs uppercase tracking-widest text-white/60 mb-1">Kết quả</p>
+                            <p class="text-lg font-bold">ROI đạt 350%</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="project-container relative h-[500px] overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Minimalist House">
+                    <div class="project-overlay absolute inset-0 flex flex-col justify-end p-10 text-white">
+                        <h4 class="text-2xl font-bold mb-2">The Zen Garden House</h4>
+                        <p class="text-gray-400 text-sm mb-4 italic">Nhà phố tối giản Nhật Bản</p>
+                        <div class="pt-4 border-t border-white/20">
+                            <p class="text-xs uppercase tracking-widest text-white/60 mb-1">Kết quả</p>
+                            <p class="text-lg font-bold">CP Lead giảm 40%</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 4 -->
+                <div class="project-container relative h-[500px] overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Office Space">
+                    <div class="project-overlay absolute inset-0 flex flex-col justify-end p-10 text-white">
+                        <h4 class="text-2xl font-bold mb-2">Nexus Workspace</h4>
+                        <p class="text-gray-400 text-sm mb-4 italic">Cải tạo văn phòng hạng A</p>
+                        <div class="pt-4 border-t border-white/20">
+                            <p class="text-xs uppercase tracking-widest text-white/60 mb-1">Kết quả</p>
+                            <p class="text-lg font-bold">B2B Branding đột phá</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 5 -->
+                <div class="project-container relative h-[500px] overflow-hidden group md:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Resort Project">
+                    <div class="project-overlay absolute inset-0 flex flex-col justify-end p-10 text-white">
+                        <h4 class="text-3xl font-bold mb-2">Skyline Resort Retreat</h4>
+                        <p class="text-gray-400 text-sm mb-4 italic">Dự án nghỉ dưỡng ven biển</p>
+                        <div class="pt-4 border-t border-white/20 flex gap-12">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-white/60 mb-1">Kết quả</p>
+                                <p class="text-lg font-bold">Phủ 2M+ khách hàng</p>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-white/60 mb-1">Tình trạng</p>
+                                <p class="text-lg font-bold">Đã chốt thi công</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-32 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-24 items-center">
+                <div>
+                    <h2 class="text-5xl font-bold mb-8 tracking-tighter brand-font italic">Họ nói gì về <br>chúng tôi.</h2>
+                    <p class="text-gray-500 max-w-sm mb-12">Sự tin tưởng của các kiến trúc sư là thước đo giá trị nhất cho chất lượng dịch vụ của ArchMedia.</p>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-full border border-black flex items-center justify-center hover:bg-black hover:text-white transition-all cursor-pointer"><i class="fas fa-chevron-left"></i></div>
+                        <div class="w-12 h-12 rounded-full border border-black flex items-center justify-center hover:bg-black hover:text-white transition-all cursor-pointer"><i class="fas fa-chevron-right"></i></div>
+                    </div>
+                </div>
+                <div class="space-y-16">
+                    <!-- Feedback 1 -->
+                    <div class="testimonial-card pl-8">
+                        <p class="text-xl text-black leading-relaxed mb-6 italic">"ArchMedia không chỉ chạy quảng cáo, họ hiểu ngôn ngữ thiết kế của tôi. Sau 3 tháng hợp tác, chúng tôi đã phải tuyển thêm 2 kiến trúc sư mới để kịp xử lý lượng khách hàng đổ về."</p>
+                        <h5 class="font-bold text-sm uppercase tracking-widest">— KTS. Hoàng Nam, Giám đốc Nam Design Studio</h5>
+                    </div>
+                    <!-- Feedback 2 -->
+                    <div class="testimonial-card pl-8">
+                        <p class="text-xl text-black leading-relaxed mb-6 italic">"Lead từ ArchMedia rất chất lượng, chủ yếu là các chủ biệt thự có gu thẩm mỹ cao. Tỷ lệ chuyển đổi từ khách hàng tiềm năng sang hợp đồng thi công thực tế đạt hơn 15%."</p>
+                        <h5 class="font-bold text-sm uppercase tracking-widest">— Ms. Thùy Linh, CEO Luxury Interior VN</h5>
+                    </div>
+                    <!-- Feedback 3 -->
+                    <div class="testimonial-card pl-8">
+                        <p class="text-xl text-black leading-relaxed mb-6 italic">"Đội ngũ hỗ trợ rất chuyên nghiệp trong việc tư vấn kịch bản chốt sales. Ngân sách quảng cáo của chúng tôi được tối ưu từng đồng."</p>
+                        <h5 class="font-bold text-sm uppercase tracking-widest">— Mr. Quốc Anh, Founder Xây Dựng Bình Minh</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="py-32 px-6 bg-black text-white">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-24">
+            <div class="lg:w-1/2">
+                <span class="text-xs font-bold uppercase tracking-[0.5em] text-gray-500 mb-8 block">Contact</span>
+                <h2 class="text-5xl md:text-7xl font-bold mb-12 leading-tight">Sẵn sàng để kiến tạo?</h2>
+                <div class="space-y-8">
+                    <div>
+                        <p class="text-gray-500 uppercase text-xs tracking-widest mb-2">Gửi mail cho chúng tôi</p>
+                        <a href="mailto:hello@archmedia.com" class="text-2xl hover:text-gray-300">hello@archmedia.com</a>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 uppercase text-xs tracking-widest mb-2">Văn phòng</p>
+                        <p class="text-2xl">District 1, Ho Chi Minh City, VN</p>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2">
+                <form class="space-y-8">
+                    <div class="border-b border-gray-800 pb-4">
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-4">Tên của bạn</label>
+                        <input type="text" placeholder="Nguyễn Văn A" class="bg-transparent w-full focus:outline-none text-xl font-light">
+                    </div>
+                    <div class="border-b border-gray-800 pb-4">
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-4">Số điện thoại</label>
+                        <input type="tel" placeholder="+84 ..." class="bg-transparent w-full focus:outline-none text-xl font-light">
+                    </div>
+                    <div class="border-b border-gray-800 pb-4">
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-4">Bạn đang kinh doanh mảng nào?</label>
+                        <select class="bg-transparent w-full focus:outline-none text-xl font-light text-gray-400 appearance-none">
+                            <option>Thiết kế Kiến trúc</option>
+                            <option>Thi công Xây dựng</option>
+                            <option>Thiết kế Nội thất</option>
+                        </select>
+                    </div>
+                    <button type="button" onclick="handleSimpleSubmit()" id="btn-submit" class="w-full py-6 bg-white text-black font-bold uppercase tracking-[0.3em] text-sm hover:bg-gray-200 transition-colors">
+                        Gửi yêu cầu tư vấn
+                    </button>
+                    <div id="success-msg" class="hidden text-center text-green-400 text-sm tracking-widest animate-pulse">
+                        Gửi thành công! Chúng tôi sẽ liên hệ lại ngay.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-gray-100 text-center">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <span class="text-xl font-bold brand-font uppercase tracking-widest">Arch.M</span>
+            <div class="flex space-x-8 text-xs font-bold uppercase tracking-widest">
+                <a href="#" class="hover:text-gray-400">Instagram</a>
+                <a href="#" class="hover:text-gray-400">Facebook</a>
+                <a href="#" class="hover:text-gray-400">LinkedIn</a>
+            </div>
+            <p class="text-[10px] text-gray-400 uppercase tracking-widest">© 2024 ArchMedia Digital. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Form Action
+        function handleSimpleSubmit() {
+            const btn = document.getElementById('btn-submit');
+            const msg = document.getElementById('success-msg');
+            
+            btn.innerText = "ĐANG GỬI...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.style.display = "none";
+                msg.classList.remove('hidden');
+            }, 1500);
+        }
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menu = document.querySelector('.hidden.md\\:flex'); 
+        
+        menuBtn.onclick = () => {
+            alert("Menu mở cho Mobile");
+        };
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === "#") return;
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
